@@ -217,31 +217,31 @@
   },
   {
     "slug": "polymer-density-screening",
-    "title": "Polymer density workflows with MACE",
+    "title": "Polymer density and MACE distillation",
     "theme": "Polymer properties / Molecular dynamics",
-    "summary": "I develop polymer-density workflows connecting RadonPy/GAFF2 preparation, MACE molecular dynamics, and reference comparisons. I run simulations, check chemical identity and sampling quality, and analyze how reference matching affects density estimates; the displayed figure records an earlier three-polymer pilot.",
-    "question": "What can short MLIP-based polymer simulations establish about density, and how does reference-data matching affect the interpretation?",
+    "summary": "I use molecular dynamics to estimate polymer density at 300 K. My current work explores whether a smaller MACE potential can reduce simulation costs while preserving the density predictions of a pretrained model.",
+    "question": "How closely do the two potentials agree on polymer density when each drives its own simulation?",
     "takeaway": "Useful property estimates require both simulation checks and a physically matched reference. A small difference alone is not sufficient validation.",
     "scope": "Ongoing workflow development with a separately dated September pilot: three polymers, one initial packing and 25 ps sampling each. The displayed intervals describe within-run sampling only.",
     "date": "Displayed pilot: 17 September 2026",
-    "status": "Ongoing workflow development",
-    "role": "Part of my research on MLIP-based polymer property simulation and evaluation.",
-    "cvSummary": "Developed polymer-density workflows connecting RadonPy/GAFF2 preparation with MACE molecular dynamics and reference comparisons. Ran preliminary simulations, checked chemical identity and sampling quality, and analyzed reference matching and HPC resource requirements; workflow development continues.",
+    "status": "Distillation in progress",
+    "role": "I prepare polymer structures, train the smaller potential, run simulations, and evaluate sampling uncertainty.",
+    "cvSummary": "Combined classical structure preparation with MACE molecular dynamics to estimate polymer densities at 300 K. Now testing a smaller MACE potential trained on energies, forces, and stresses from a pretrained teacher.",
     "methodology": [
-      "Simulated polyethylene (PE), poly(4-methyl-1-pentene) (PMP), and polyisobutylene (PIB) using MACE-MH-1, the omol head, and float32 precision.",
-      "Used NPT conditions with targets of 300 K and 1.01325 bar, one initial packing per polymer, and 25 ps of target sampling.",
-      "Compared simulation means and temporal sampling intervals with dataset reference values reported as experimental. The reference table is external data, not measurements made in this work."
+      "I prepare polymer structures with RadonPy and GAFF2, then run molecular dynamics at constant temperature and pressure (NPT).",
+      "Successive density samples are correlated. I check the effective sample size of each trajectory and use block averaging to estimate uncertainty in its mean density.",
+      "When comparing a simulation with an experimental reference, I also check how closely the temperature, physical state, and sample preparation match."
     ],
     "results": [
-      "Recorded simulation means were 0.9120 g/cm³ for PE, 0.8590 g/cm³ for PMP, and 0.9047 g/cm³ for PIB.",
+      "The mean simulated densities were 0.9120 g/cm³ for polyethylene (PE), 0.8590 g/cm³ for poly(4-methyl-1-pentene) (PMP), and 0.9047 g/cm³ for polyisobutylene (PIB).",
       "Differences from the available reference table were −2.59%, +3.25%, and −0.80%, respectively.",
-      "The three pilots passed the workflow's numerical and sampling checks, while remaining preliminary screening results rather than production-qualified experimental validation."
+      "All three simulations passed the numerical and sampling checks for this pilot."
     ],
-    "resultsNote": "The numerical results and figure are the original three-polymer snapshot from 17 September 2026. The workflow has continued since then; no expanded-set result or aggregate accuracy is claimed here. A later owner confirmation established that the listed references are at 300 K, while other matching uncertainties remain.",
+    "resultsNote": "The reference values come from an external dataset. The figures above describe the earlier density study with the original potential. Evaluation of the distilled model is ongoing.",
     "limitations": [
       "One initial packing per polymer does not measure variation across independent preparations. Temporal intervals cover within-trajectory sampling only.",
       "The listed reference temperatures were subsequently confirmed as 300 K. Phase, crystallinity, molecular weight, tacticity, preparation history, and experimental uncertainty remain incompletely matched.",
-      "The underlying records remain ineligible for production-level scientific reuse. These three differences must not be promoted as general predictive accuracy."
+      "With only three polymers and incomplete information on the experimental samples, these differences cannot establish predictive accuracy for other materials."
     ],
     "references": [
       {
@@ -261,21 +261,20 @@
       "width": 1680,
       "height": 876,
       "alt": "Density estimates for PE, PMP, and PIB compared with dataset reference values, alongside fluctuations over 25 picoseconds. Mean differences are minus 2.59 percent, plus 3.25 percent, and minus 0.80 percent.",
-      "caption": "Historical snapshot: three preliminary MACE density pilots from 17 September 2026, at 300 K. Reference temperatures were subsequently confirmed as 300 K; other physical conditions and uncertainty remain incompletely matched. Sampling intervals do not include independent-packing or experimental uncertainty."
+      "caption": "September 2026 density pilot with the original MACE-MH-1 potential (omol head, float32). For each polymer, I sampled one simulation cell for 25 ps at 300 K and 1.01325 bar. The intervals describe sampling within each trajectory."
     },
     "preview": {
-      "title": "Polymer density workflows with MACE",
-      "description": "Develop and run classical-to-MACE density workflows, with chemical-identity checks, sampling analysis, reference comparisons, and resource-aware HPC execution."
+      "title": "Polymer density and MACE distillation",
+      "description": "I am distilling a pretrained MACE potential using energies, forces, and stresses as training targets. I compare the models’ density estimates after checking sampling in constant-pressure, constant-temperature simulations."
     },
-    "reviewedOn": "2026-10-26",
+    "reviewedOn": "2026-12-30",
     "resultsHeading": "September pilot results (17 September 2026)",
     "currentWork": {
-      "title": "Current workflow development",
-      "summary": "The work has continued beyond the displayed September pilot. Current development focuses on expanding the evaluated set while keeping simulation quality and reference matching explicit.",
+      "title": "Current work on MACE distillation",
+      "summary": "I train a smaller MACE potential on energies, atomic forces, and stresses from a pretrained teacher model. I evaluate the student in two steps.",
       "items": [
-        "Connect RadonPy/GAFF2 classical preparation to MACE density sampling and separate GAFF2 baseline comparisons.",
-        "Check chemical identity, sampling quality, and reference conditions for each comparison; retain blocked or failed cases.",
-        "Manage compute and storage requirements during HPC execution. Input-catalog size, submitted work, and completed property comparisons are different quantities."
+        "On fixed polymer configurations, I compare the student’s predictions for energies, forces, and stresses with the teacher’s.",
+        "I then run NPT simulations with the student potential. I compare polymer densities only after checking that both trajectories have enough effective samples."
       ]
     }
   },

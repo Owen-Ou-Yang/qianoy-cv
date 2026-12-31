@@ -46,8 +46,7 @@ export const cvEducation = cv.education.map(entry => {
     id: entry.id,
     institution: exchange.institution,
     dates: exchange.dates,
-    description: exchange.role === 'Non-degree Exchange Student' && exchange.level === 'Undergraduate exchange'
-      ? 'Undergraduate Exchange Student' : exchange.role,
+    description: exchange.role,
     program: null,
     semesterGpa: exchange.semesterGpa,
     credits: exchange.credits,

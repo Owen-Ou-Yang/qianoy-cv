@@ -3,7 +3,7 @@
     "kind": "owner-approved-pdf",
     "source": "assets/cv/Qian_Ouyang_CV_Application.pdf",
     "publicPath": "/cv.pdf",
-    "sha256": "4e959e395e49cdc65f107607cd13e15845a1e84e680bd9afd14abd6d5743984b",
+    "sha256": "b4a34ce6a6635e3fb3b2d66b5afc01371397d2eede231702331de54949404bb0",
     "pageCount": 1
   },
   "education": [
@@ -32,7 +32,8 @@
           "title": "Machine Learning Potentials for Polymer Properties",
           "paragraphs": [
             "Developed workflows for finite-strain calculations with UMA (FAIR-Chem) and LAMMPS, using positive and negative strains in six modes and stress tensor postprocessing to estimate stiffness matrices and elastic moduli for individual and batched polymer structures.",
-            "Combined classical structure preparation with MACE molecular dynamics to estimate polymer densities at 300 K. Examined trajectory fluctuations and compared the density estimates with reference values. Assessed the simulation time required for thermal conductivity calculations."
+            "Combined classical structure preparation with MACE molecular dynamics to estimate polymer densities at 300 K. Examined trajectory fluctuations and compared the density estimates with reference values. Assessed the simulation time required for thermal conductivity calculations.",
+            "Distilling a pretrained MACE potential into a smaller model using teacher-predicted energies, forces, and stresses. Checking effective sample sizes before comparing the two models’ NPT density estimates."
           ],
           "sourceProjects": [
             "uma-fairchem-polymer-workflow",

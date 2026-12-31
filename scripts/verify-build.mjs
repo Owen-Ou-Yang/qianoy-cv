@@ -82,15 +82,16 @@ const homeHtml = htmlByPath.get(path.join(root, 'index.html'));
 const profile = JSON.parse(await readFile('src/data/profile.json', 'utf8'));
 const exchange = profile.exchangeEducation;
 if (exchange) {
+  assert.equal(exchange.role, 'Visiting Undergraduate, American Semester Abroad Program (ASAP)');
+  assert.equal(exchange.level, 'Non-degree undergraduate');
   for (const text of ['Academic background', 'Semester GPA', `${exchange.credits} credits`, 'Graduate-level Computer Vision (A)', 'Coursework and academic record']) {
     assert(!homeHtml.includes(text), `Homepage must keep academic-record details on the CV: ${text}`);
   }
   for (const route of ['about/index.html']) {
     const html = htmlByPath.get(path.join(root, route));
     const block = html.match(/<article\b[^>]*id="notre-dame-exchange"[^>]*>([\s\S]*?)<\/article>/)?.[1];
-    const exchangeLabel = exchange.role === 'Non-degree Exchange Student' && exchange.level === 'Undergraduate exchange'
-      ? 'Undergraduate Exchange Student (non-degree)' : exchange.role;
-    assert(block?.includes(exchangeLabel), `${route}: accurate combined exchange identity`);
+    assert(block?.includes(exchange.role), `${route}: expected the ASAP visiting undergraduate role`);
+    assert(block.includes('ASAP coursework and grades'), `${route}: expected the ASAP course table`);
     assert.equal(block.split(exchange.dates).length - 1, 1, `${route}: one adjacent exchange date`);
     assert(block.includes(`Semester GPA: ${exchange.semesterGpa}`) && block.includes(`${exchange.credits} credits`), `${route}: semester GPA and credits must stay in the exchange record`);
     for (const course of exchange.courses) {
@@ -114,6 +115,20 @@ const cvAsset = await verifyCvAsset({ builtPath: path.join(root, 'cv.pdf') });
 const cvMain = cvHtml.match(/<main\b[^>]*>([^]*?)<\/main>/)?.[1] ?? '';
 const textOf = html => html.replace(/<[^>]*>/g, ' ').replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&#x27;', "'").replaceAll('&quot;', '"').replace(/\s+/g, ' ').trim();
 const cvText = textOf(cvMain);
+for (const route of ['about/index.html', 'cv/index.html']) {
+  const page = textOf(htmlByPath.get(path.join(root, route)));
+  assert(!/exchange student|undergraduate exchange|exchange coursework/i.test(page), `${route}: use the ASAP visiting student designation`);
+}
+for (const route of ['index.html', 'about/index.html', 'research/index.html', 'projects/index.html', 'projects/polymer-density-screening/index.html', 'cv/index.html']) {
+  const page = textOf(htmlByPath.get(path.join(root, route)));
+  assert(/distill/i.test(page) && page.includes('MACE'), `${route}: missing MACE distillation`);
+}
+const density = htmlByPath.get(path.join(root, 'projects/polymer-density-screening/index.html'));
+const currentWork = density.match(/<section id="current-work"[^>]*>([^]*?)<\/section>/)?.[1] ?? '';
+assert.match(textOf(currentWork), /MACE distillation.*energies, atomic forces, and stresses.*NPT simulations/);
+assert(textOf(density).includes('effective sample size'), 'Density evaluation should describe the sampling check.');
+assert.match(density, /id="results"[^>]*><h2>September pilot results/);
+assert.match(cvText, /Distilling a pretrained MACE potential.*effective sample sizes.*NPT density estimates/);
 const cvSections = [...cvMain.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map(match => match[1]);
 assert.deepEqual(cvSections, ['Education', 'Research Experience', 'Industry Experience', 'Technical Skills'], 'CV must follow the approved Application selection.');
 const selectionIds = [...curatedCv.education, ...curatedCv.researchExperience, ...curatedCv.industryExperience].map(entry => entry.id);
@@ -129,8 +144,7 @@ for (const entry of curatedCv.education) {
     }
   }
   if (entry.source === 'exchangeEducation') {
-    assert(text.includes('Undergraduate Exchange Student'), 'CV exchange retains the undergraduate exchange identity.');
-    assert(!text.includes('(non-degree)'), 'CV uses the approved concise exchange label; the underlying non-degree record is retained.');
+    assert(text.includes(exchange.role), 'CV and About must share the full ASAP identity.');
     assert(text.includes(exchange.dates) && text.includes(exchange.semesterGpa) && text.includes(`${exchange.credits} credits`), 'CV retains exchange dates, semester GPA, and credits.');
     for (const code of entry.courseCodes ?? []) {
       const course = exchange.courses.find(course => course.code === code);

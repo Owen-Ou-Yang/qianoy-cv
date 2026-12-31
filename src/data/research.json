@@ -49,11 +49,12 @@
   {
     "id": "mlip-hpc",
     "title": "Computational Efficiency of ML Interatomic Potentials",
-    "description": "Practical memory and runtime limits in polymer simulations motivate my interest in computational efficiency. My MACE resource pilot measured trade-offs in GPU allocation; developing an optimization method remains a research interest.",
+    "description": "An earlier MACE study measured how GPU allocation affected runtime and memory use. I am now exploring knowledge distillation to reduce the cost of polymer simulations while preserving density predictions.",
     "keywords": [
       "Computational efficiency",
       "GPU memory",
-      "HPC"
+      "HPC",
+      "Knowledge distillation"
     ]
   }
 ]

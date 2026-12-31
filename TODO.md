@@ -8,7 +8,7 @@ Updated on 2026-11-02. The finalized Application PDF supplied by the owner is no
 - [x] Xi'an Jiaotong University: B.Eng. in Artificial Intelligence, Qian Xuesen Honors College, Artificial Intelligence Experimental Class (人工智能拔尖班), currently fourth year.
 - [x] Enrollment in 2023; expected graduation in 2027. No months are inferred.
 - [x] Undergraduate Research Assistant in Prof. Tengfei Luo's group, Department of Aerospace and Mechanical Engineering, University of Notre Dame: October 2025 - Present.
-- [x] Notre Dame Non-degree Exchange Student: undergraduate exchange, August - December 2025 / Fall 2025, recorded separately from the RA role.
+- [x] Notre Dame visiting undergraduate through ASAP, August - December 2025 / Fall 2025, recorded separately from the RA role.
 - [x] Notre Dame exchange-semester GPA: 3.917/4.0 over 12 credits; not a cumulative undergraduate or XJTU GPA.
 - [x] Website course grades: graduate-level Computer Vision (CSE 60535, A); undergraduate NLP (CSE 40657, A), Computer Graphics (CSE 40166, A), and HCI (CSE 40424, A−). Select the first three for the compact PDF coursework line.
 - [x] Retain Driving Coach on About: Fall 2025 Computer Vision with Prof. Adam Czajka. Do not include it in the finalized Application CV.

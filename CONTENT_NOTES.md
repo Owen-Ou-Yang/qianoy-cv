@@ -1,13 +1,13 @@
 # Content provenance and editorial boundaries
 
-Updated from the owner's messages through 2026-11-02; the underlying research-status records remain dated 2026-10-26. This file records what was supplied, what remains unknown, and why research output is separated from publications. It is not evidence of independent scientific validation.
+The current public CV and website use the ASAP visiting undergraduate designation. Ongoing MACE distillation is described at the method level. The earlier density pilot and its figure retain their original date and scope. This file records what was supplied, what remains unknown, and why research output is separated from publications. It is not evidence of independent scientific validation.
 
 | 用户确认的信息 | 网站 / CV 英文表述 |
 | --- | --- |
 | 姓名与邮箱 | Qian Ouyang; qouyang@nd.edu |
 | 西安交通大学人工智能拔尖班；专业人工智能；本科、大四；2023 入学，2027 毕业 | Fourth-year undergraduate, Artificial Intelligence, Artificial Intelligence Experimental Class; 2023 - 2027 (expected) |
 | 圣母大学 AME 的 Tengfei Luo 老师组 RA；2025 年 10 月至今 | Research Assistant, Prof. Tengfei Luo's group, Department of Aerospace and Mechanical Engineering, University of Notre Dame; October 2025 - Present |
-| 2025 年 8–12 月在圣母大学做本科交换；2026-10-28 确认身份与成绩 | Non-degree Exchange Student (undergraduate exchange), August - December 2025 / Fall 2025; semester GPA 3.917/4.0, 12 credits |
+| 2025 年 8–12 月通过 ASAP 在圣母大学本科访学 | Visiting Undergraduate, American Semester Abroad Program (ASAP), August - December 2025 / Fall 2025; semester GPA 3.917/4.0, 12 credits |
 | 2026-10-28：确认 Notre Dame 四门课程及成绩 | Computer Vision, CSE 60535, Graduate level, A; Natural Language Processing, CSE 40657, Undergraduate, A; Computer Graphics, CSE 40166, Undergraduate, A; Human Computer Interaction, CSE 40424, Undergraduate, A− |
 | 2026-10-28：批准 Driving Coach 课程项目简介 | Driving Coach: Lane and Traffic-Object Detection; Computer Vision, University of Notre Dame, Fall 2025; Instructor: Prof. Adam Czajka |
 | 2026 年 7–9 月在圣母大学做 iSURE 暑研 | Summer Research Participant (iSURE), July - September 2026 |
@@ -143,4 +143,4 @@ These primary sources establish names only, not the user's participation or affi
 - [Notre Dame summer research programs: International Summer Undergraduate Research Experience (iSURE)](https://research.nd.edu/our-services/funding-opportunities/undergraduates/summer-research-opportunities/)
 - [Center for Research Computing (CRC)](https://crc.nd.edu/)
 
-Use the owner-confirmed Non-degree Exchange Student title without inventing a named exchange scheme. Do not relabel the summer program as E-SURE without confirmation.
+Use the visiting undergraduate designation for the [American Semester Abroad Program (ASAP)](https://gep.nd.edu/about/international-partnerships/). It supersedes the earlier shorthand for the fall semester. The iSURE research visit remains a separate entry.

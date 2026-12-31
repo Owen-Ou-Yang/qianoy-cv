@@ -2,9 +2,9 @@
   {
     "id": "mlip-properties-efficiency",
     "title": "Machine Learning Potentials for Polymer Properties",
-    "summary": "I develop simulation workflows for estimating polymer properties with machine learning interatomic potentials. My work includes finite-strain calculations and stress processing with UMA and LAMMPS, and density estimates from MACE molecular dynamics with sampling checks and reference comparisons.",
+    "summary": "I estimate polymer elastic moduli from the stress response to small strains. For density calculations, I am testing whether a smaller MACE potential can reproduce the predictions of a pretrained model.",
     "question": "How do simulation setup, sampling, and reference conditions affect estimates of polymer properties?",
-    "cvSummary": "Finite-strain and stress-processing workflows for polymer elastic response, MACE density simulations, and assessment of simulation time requirements for thermal conductivity calculations.",
+    "cvSummary": "Finite-strain calculations of elastic moduli, MACE density simulations, knowledge distillation, and timing studies for thermal conductivity calculations.",
     "stages": [
       {
         "slug": "uma-fairchem-polymer-workflow",
@@ -19,11 +19,11 @@
       {
         "slug": "polymer-density-screening",
         "label": "Density and sampling",
-        "context": "This workflow combines classical polymer preparation with MACE density sampling and reference comparisons at 300 K. The displayed measurements retain the separately dated September pilot.",
+        "context": "I first examined how sampling affects density estimates for a single potential. I now use the same checks when comparing the smaller model with its teacher.",
         "featured": true,
         "preview": {
-          "title": "Polymer density simulations with MACE",
-          "description": "Connected classical polymer preparation with MACE molecular dynamics to estimate densities at 300 K, analyze trajectory fluctuations, and compare with reference values. Also assessed simulation time requirements for thermal conductivity calculations."
+          "title": "Polymer density and MACE distillation",
+          "description": "I am distilling a pretrained MACE potential using energies, forces, and stresses as training targets. I compare the models’ density estimates after checking sampling in constant-pressure, constant-temperature simulations."
         }
       },
       {
